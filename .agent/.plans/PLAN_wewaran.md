@@ -389,18 +389,18 @@ export function getTodayDateString(): string {
   - Verify: Merender input nama dan input tanggal lahir
   - Verify: Nilai terhidrasi dari `localStorage` saat mount
 
-- [ ] **P2-2 — Komponen `WewaranBadge`**
+- [x] **P2-2 — Komponen `WewaranBadge`**
   - Buat `src/components/WewaranBadge.tsx`
   - Tampilkan ringkas Hari + Pasaran + Urip secara kompak
   - Verify: Merender nama saptawara, nama pancawara, dan total urip
 
-- [ ] **P2-3 — Komponen `ResultCard`**
+- [x] **P2-3 — Komponen `ResultCard`**
   - Buat `src/components/ResultCard.tsx`
   - Tampilkan pesan hasil dengan format: `Hi, <user name> keselarasan semestamu hari ini adalah <label>.\n<summary>\n<message>`
   - Tampilkan Siklus 4 (rumus, badge, summary, message) dan Siklus 5 (rumus, badge, summary, message)
   - Verify: Merender `caturResult` dan `pancaResult` label serta pesan dengan nama user
 
-- [ ] **P2-4 — `App.tsx` layout & wiring state**
+- [x] **P2-4 — `App.tsx` layout & wiring state**
   - Buat `src/App.tsx` menggabungkan `DateInputCard`, `WewaranBadge` (×2), `ResultCard`
   - `useState` untuk `name`, `birthDate`; `useMemo` untuk `calculateFortune(birthDate, todayDateString)`
   - Tidak ada input Tanggal Target (selalu gunakan `getTodayDateString()`)
@@ -518,3 +518,6 @@ export function getTodayDateString(): string {
 
 | 2026-12-24 | Phase 1 | — | Phase 1 approved by owner |
 | 2026-12-24 | Phase 2 | P2-1 | src/components/DateInputCard.tsx; Name + birthDate inputs, localStorage hydration, onChange emit; 3 tests pass (jsdom + RTL) |
+| 2026-12-24 | Phase 2 | P2-3 | src/components/ResultCard.tsx + test; Siklus 4 & 5 sections w/ rumus/badge/summary/message; 1 test pass; component test infra added |
+| 2026-12-24 | Phase 2 | P2-4 | src/App.tsx rewrote; DateInputCard, WewaranBadge ×2, ResultCard wired with useMemo + calculateFortune |
+| 2026-12-24 | Phase 2 | P2-3 | src/components/ResultCard.tsx + test; Siklus 4 & 5 sections with rumus/badge/summary/message; 1 test pass; component test infra added (jsdom, RTL, jest-dom, vitest config) |
