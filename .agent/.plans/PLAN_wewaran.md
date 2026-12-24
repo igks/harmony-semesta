@@ -54,7 +54,7 @@ Hi, <user name> keselarasan semestamu hari ini adalah <label>.
 
 | # | Phase | Status | Depends on | Exit gate |
 |---|-------|--------|------------|-----------|
-| 1 | Core Logic | IN REVIEW | — | gate green + referensi tanggal lolos |
+| 1 | Core Logic | DONE | — | gate green + referensi tanggal lolos |
 | 2 | UI & Interaktivitas | NOT STARTED | 1 | gate green + App merender |
 | 3 | Enhancement Opsional | NOT STARTED | 2 | gate green |
 
