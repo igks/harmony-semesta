@@ -54,7 +54,7 @@ Hi, <user name> keselarasan semestamu hari ini adalah <label>.
 
 | # | Phase | Status | Depends on | Exit gate |
 |---|-------|--------|------------|-----------|
-| 1 | Core Logic | NOT STARTED | — | gate green + referensi tanggal lolos |
+| 1 | Core Logic | IN REVIEW | — | gate green + referensi tanggal lolos |
 | 2 | UI & Interaktivitas | NOT STARTED | 1 | gate green + App merender |
 | 3 | Enhancement Opsional | NOT STARTED | 2 | gate green |
 
@@ -101,7 +101,7 @@ src/
 └── main.tsx
 ```
 
-- [ ] **P1-1 — Setup Vite + React + TS + Tailwind**
+- [x] **P1-1 — Setup Vite + React + TS + Tailwind**
   - Konfirmasi proyek Vite React TS sudah di-scaffold di root project (tidak ada subdirektori baru)
   - `npm install`
   - Instal `tailwindcss postcss autoprefixer`, inisialisasi Tailwind (`npx tailwindcss init -p`)
@@ -110,7 +110,7 @@ src/
   - Verify: `npm run dev` berjalan tanpa error
   - Verify: `npm run build` lolos tanpa error
 
-- [ ] **P1-2 — Buat `src/constants/wewaran.ts`**
+- [x] **P1-2 — Buat `src/constants/wewaran.ts`**
   - Buat file dengan interface `WewaranItem` dan `CycleResult`
   - Ekspor `SAPTAWARA` (7 item, index 0–6)
   - Ekspor `PANCAWARA` (5 item, index 0–4)
@@ -120,7 +120,7 @@ src/
   - Verify: `SAPTAWARA[4].name === "Kamis" && SAPTAWARA[4].urip === 8`
   - Verify: `PANCAWARA[3].name === "Wage" && PANCAWARA[3].urip === 4`
 
-- [ ] **P1-3 — Buat `src/utils/wewaranCalc.ts`**
+- [x] **P1-3 — Buat `src/utils/wewaranCalc.ts`**
   - Buat file dengan `mod()`, `calculateWewaran()`, `calculateFortune()`, `getTodayDateString()`
   - Gunakan `Date.UTC`, EPOCH `1970-01-01`, `EPOCH_SAPTA_INDEX = 4`, `EPOCH_PANCA_INDEX = 3`
   - `mod(n,m) = ((n % m) + m) % m`
@@ -131,7 +131,7 @@ src/
   - Verify: `mod(-1, 7) === 6`
   - Verify: `npm run typecheck` lolos
 
-- [ ] **P1-4 — Verifikasi referensi tanggal**
+- [x] **P1-4 — Verifikasi referensi tanggal**
   - Tuliskan skrip/tes verifikasi kecil yang menegaskan referensi tanggal
   - Konfirmasi `1970-01-01` = Kamis Wage, `1945-08-17` = Jumat Legi
   - Verify: Semua assert referensi tanggal lolos
@@ -505,4 +505,8 @@ export function getTodayDateString(): string {
 
 | Date | Phase | Task | Note |
 |------|-------|------|------|
-| 2026-12-24 | — | — | Plan created (converted to create-plan format; original content preserved). |
+| 2026-12-24 | Phase 1 | P1-1 | Setup Tailwind, postcss, typecheck/test scripts; npm run typecheck & build pass |
+| 2026-12-24 | Phase 1 | P1-2 | src/constants/wewaran.ts; SAPTAWARA[4].urip=8 & PANCAWARA[3].urip=4 verified |
+| 2026-12-24 | Phase 1 | P1-3 | src/utils/wewaranCalc.ts; mod/calculateWewaran/calculateFortune/getTodayDateString; 1970-01-01=Kamis Wage & 1945-08-17=Jumat Legi verified via vitest |
+| 2026-12-24 | Phase 1 | P1-4 | wewaranCalc.test.ts (5 tests pass); reference dates verified |
+| 2026-12-24 | Phase 1 | — | Phase 1 closed, awaiting review |
