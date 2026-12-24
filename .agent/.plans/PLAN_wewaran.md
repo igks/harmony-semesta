@@ -12,17 +12,21 @@ Execute with the `plan-execute` skill: `execute .agent/.plans/PLAN_wewaran.md`. 
 ## §0 How to execute this plan
 
 ### 0.1 Before you start
+
 - Review this plan fully. Only begin editing code after explicit approval.
 - Project root is `/home/igks/apps/harmony/` (Vite scaffold already in place at root, not in a subdirectory).
 - Confirm `AGENTS.md` lint/format/typecheck/test/build commands (none present yet; use Vite defaults: `npm run build`, `npm run typecheck`).
 
 ### 0.2 Status legend
+
 `[ ]` not started, `[~]` interrupted/in progress, `[x]` done, `[!]` blocked, `[-]` skipped.
 
 ### 0.3 Phase gate command
+
 `npm run typecheck && npm run build` (Vite). No test command configured yet.
 
 ### 0.4 Self-review checklist
+
 - [ ] TypeScript strict typecheck passes
 - [ ] Vite build passes
 - [ ] Referensi tanggal verified: `1970-01-01` = Kamis/Wage, `1945-08-17` = Jumat/Legi
@@ -36,10 +40,12 @@ Execute with the `plan-execute` skill: `execute .agent/.plans/PLAN_wewaran.md`. 
 **Goal:** Aplikasi web 100% _client-side_ untuk menghitung **Saptawara**, **Pancawara**, total **Urip (Neptu)** dari tanggal lahir dan hari ini (atau tanggal target), lalu memetakan hasilnya ke siklus **Guru–Ratu–Lara–Pati** (Mod 4) dan **Sri–Lungguh–Gedhong–Loro–Pati** (Mod 5) lengkap dengan interpretasi pesannya.
 
 **Alur utama:**
+
 1. Kali pertama peluncuran: user memasukkan **nama** dan **tanggal lahir** → disimpan ke `localStorage`.
 2. Sistem menghitung hari ini + tanggal lahir → menampilkan hasil keselarasan.
 3. Peluncuran berikutnya: sistem langsung menghitung hari ini + tanggal lahir dari `localStorage` → menampilkan hasil (nama tetap teringat).
 4. Format pesan hasil:
+
 ```
 Hi, <user name> keselarasan semestamu hari ini adalah <label>.
 <summary>
@@ -52,11 +58,11 @@ Hi, <user name> keselarasan semestamu hari ini adalah <label>.
 
 ## §2 Status board
 
-| # | Phase | Status | Depends on | Exit gate |
-|---|-------|--------|------------|-----------|
-| 1 | Core Logic | DONE | — | gate green + referensi tanggal lolos |
-| 2 | UI & Interaktivitas | NOT STARTED | 1 | gate green + App merender |
-| 3 | Enhancement Opsional | NOT STARTED | 2 | gate green |
+| #   | Phase                | Status      | Depends on | Exit gate                            |
+| --- | -------------------- | ----------- | ---------- | ------------------------------------ |
+| 1   | Core Logic           | DONE        | —          | gate green + referensi tanggal lolos |
+| 2   | UI & Interaktivitas  | IN PROGRESS | 1          | gate green + App merender            |
+| 3   | Enhancement Opsional | NOT STARTED | 2          | gate green                           |
 
 One PR per phase.
 
@@ -64,13 +70,13 @@ One PR per phase.
 
 ## §3 Decision log
 
-| ID | Decision | Default | Status |
-|----|----------|---------|--------|
-| D-1 | Tech stack: React (Vite + TS) + Tailwind | React Vite TS Tailwind | approved |
+| ID  | Decision                                                                            | Default                 | Status   |
+| --- | ----------------------------------------------------------------------------------- | ----------------------- | -------- |
+| D-1 | Tech stack: React (Vite + TS) + Tailwind                                            | React Vite TS Tailwind  | approved |
 | D-2 | State & storage: `useState`/`useMemo` + `localStorage` (name + birthDate, required) | `localStorage` required | approved |
-| D-3 | Epoch: `1970-01-01` = Kamis (index 4), Wage (index 3) | Kamis/Wage | approved |
-| D-4 | Helper: `mod(n,m) = ((n % m) + m) % m` for negative-safe modulo | `mod` | approved |
-| D-5 | No backend/API; deterministic in browser | none | approved |
+| D-3 | Epoch: `1970-01-01` = Kamis (index 4), Wage (index 3)                               | Kamis/Wage              | approved |
+| D-4 | Helper: `mod(n,m) = ((n % m) + m) % m` for negative-safe modulo                     | `mod`                   | approved |
+| D-5 | No backend/API; deterministic in browser                                            | none                    | approved |
 
 ---
 
@@ -374,7 +380,7 @@ export function getTodayDateString(): string {
 
 **Exit:** Semua task `[x]`, gate lolos, aplikasi merender dan bereaksi terhadap perubahan tanggal.
 
-- [ ] **P2-1 — Komponen `DateInputCard`**
+- [x] **P2-1 — Komponen `DateInputCard`**
   - Buat `src/components/DateInputCard.tsx`
   - Input `type="text"` untuk **Nama** (wajib, kali pertama peluncuran)
   - Input `type="date"` untuk **Tanggal Lahir** (wajib)
@@ -476,37 +482,39 @@ export function getTodayDateString(): string {
 
 ## §8 Traceability
 
-| Item | Mapped to |
-|------|-----------|
-| SAPTAWARA (7 hari) | §4 P1-2 |
-| PANCAWARA (5 hari) | §4 P1-2 |
-| SIKLUS_CATUR (Mod 4) | §4 P1-2 |
-| SIKLUS_PANCA (Mod 5) | §4 P1-2 |
-| `mod()` helper | §4 P1-3 |
-| `calculateWewaran()` | §4 P1-3 |
-| `calculateFortune()` | §4 P1-3 |
-| `DateInputCard` | §5 P2-1 |
-| `WewaranBadge` | §5 P2-2 |
-| `ResultCard` | §5 P2-3 |
-| `App.tsx` | §5 P2-4 |
-| `main.tsx` | §5 P2-5 |
+| Item                 | Mapped to |
+| -------------------- | --------- |
+| SAPTAWARA (7 hari)   | §4 P1-2   |
+| PANCAWARA (5 hari)   | §4 P1-2   |
+| SIKLUS_CATUR (Mod 4) | §4 P1-2   |
+| SIKLUS_PANCA (Mod 5) | §4 P1-2   |
+| `mod()` helper       | §4 P1-3   |
+| `calculateWewaran()` | §4 P1-3   |
+| `calculateFortune()` | §4 P1-3   |
+| `DateInputCard`      | §5 P2-1   |
+| `WewaranBadge`       | §5 P2-2   |
+| `ResultCard`         | §5 P2-3   |
+| `App.tsx`            | §5 P2-4   |
+| `main.tsx`           | §5 P2-5   |
 
 ---
 
 ## §9 Backlog
 
-| Item | Reason deferred |
-|------|-----------------|
-| (none yet) | — |
+| Item       | Reason deferred |
+| ---------- | --------------- |
+| (none yet) | —               |
 
 ---
 
 ## §10 Progress log
 
-| Date | Phase | Task | Note |
-|------|-------|------|------|
-| 2026-12-24 | Phase 1 | P1-1 | Setup Tailwind, postcss, typecheck/test scripts; npm run typecheck & build pass |
-| 2026-12-24 | Phase 1 | P1-2 | src/constants/wewaran.ts; SAPTAWARA[4].urip=8 & PANCAWARA[3].urip=4 verified |
+| Date       | Phase   | Task | Note                                                                                                                                                  |
+| ---------- | ------- | ---- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2026-12-24 | Phase 1 | P1-1 | Setup Tailwind, postcss, typecheck/test scripts; npm run typecheck & build pass                                                                       |
+| 2026-12-24 | Phase 1 | P1-2 | src/constants/wewaran.ts; SAPTAWARA[4].urip=8 & PANCAWARA[3].urip=4 verified                                                                          |
 | 2026-12-24 | Phase 1 | P1-3 | src/utils/wewaranCalc.ts; mod/calculateWewaran/calculateFortune/getTodayDateString; 1970-01-01=Kamis Wage & 1945-08-17=Jumat Legi verified via vitest |
-| 2026-12-24 | Phase 1 | P1-4 | wewaranCalc.test.ts (5 tests pass); reference dates verified |
+| 2026-12-24 | Phase 1 | P1-4 | wewaranCalc.test.ts (5 tests pass); reference dates verified                                                                                          |
+
 | 2026-12-24 | Phase 1 | — | Phase 1 approved by owner |
+| 2026-12-24 | Phase 2 | P2-1 | src/components/DateInputCard.tsx; Name + birthDate inputs, localStorage hydration, onChange emit; 3 tests pass (jsdom + RTL) |
