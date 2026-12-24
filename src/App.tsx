@@ -14,7 +14,7 @@ export default function App() {
     [birthDate, todayStr],
   )
 
-  const handleDateChange = (n: string, bd: string) => {
+  function handleDateChange(n: string, bd: string) {
     setName(n)
     setBirthDate(bd)
     localStorage.setItem("wewaran_name", n)
