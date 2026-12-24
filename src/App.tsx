@@ -116,6 +116,12 @@ export default function App() {
             />
           </>
         )}
+
+        <section className="bg-yellow-50 border border-yellow-200 rounded-xl p-4">
+          <p className="text-sm text-yellow-800">
+            Disclaimer: Perhitungan ini merupakan warisan budaya/tradisi (Wariga/Primbon) dan bersifat reflektif.
+          </p>
+        </section>
       </main>
     </div>
   )

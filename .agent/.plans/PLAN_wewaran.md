@@ -525,3 +525,4 @@ export function getTodayDateString(): string {
 | 2026-12-24 | Phase 2 | — | Phase 2 closed, awaiting review |
 | 2026-12-24 | Phase 2 | — | Phase 2 approved by owner |
 | 2026-12-24 | Phase 3 | P3-2 | src/App.tsx; tab/toggle 7-day calendar with wewaran & best-day mark; 1 test pass (jsdom + RTL) |
+| 2026-12-24 | Phase 3 | P3-3 | src/App.tsx; disclaimer Wariga/Primbon cultural heritage added; 1 test pass (vitest jsdom) |

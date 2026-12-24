@@ -15,4 +15,10 @@ describe("P2-4/P2-5: App", () => {
     fireEvent.click(button)
     expect(screen.getAllByText(/\d{4}-\d{2}-\d{2}/g).length).toBe(7)
   })
+
+  it("renders cultural heritage disclaimer", () => {
+    render(<App />)
+    expect(screen.getByText(/Wariga/i)).toBeInTheDocument()
+    expect(screen.getByText(/Primbon/i)).toBeInTheDocument()
+  })
 })
