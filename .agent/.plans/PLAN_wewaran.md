@@ -407,7 +407,7 @@ export function getTodayDateString(): string {
   - Verify: `App` merender tanpa error
   - Verify: Mengubah nama/tanggal memperbarui hasil; `localStorage` mempertahankan data
 
-- [ ] **P2-5 — `main.tsx` + verifikasi build**
+- [x] **P2-5 — `main.tsx` + verifikasi build**
   - Buat `src/main.tsx` merender `App` ke `#root`
   - Perbarui `index.html` jika diperlukan
   - Verify: `npm run build` lolos
@@ -518,6 +518,8 @@ export function getTodayDateString(): string {
 
 | 2026-12-24 | Phase 1 | — | Phase 1 approved by owner |
 | 2026-12-24 | Phase 2 | P2-1 | src/components/DateInputCard.tsx; Name + birthDate inputs, localStorage hydration, onChange emit; 3 tests pass (jsdom + RTL) |
-| 2026-12-24 | Phase 2 | P2-3 | src/components/ResultCard.tsx + test; Siklus 4 & 5 sections w/ rumus/badge/summary/message; 1 test pass; component test infra added |
-| 2026-12-24 | Phase 2 | P2-4 | src/App.tsx rewrote; DateInputCard, WewaranBadge ×2, ResultCard wired with useMemo + calculateFortune |
+| 2026-12-24 | Phase 2 | P2-2 | src/components/WewaranBadge.tsx; compact Hari + Pasaran + Urip display; 1 test pass |
 | 2026-12-24 | Phase 2 | P2-3 | src/components/ResultCard.tsx + test; Siklus 4 & 5 sections with rumus/badge/summary/message; 1 test pass; component test infra added (jsdom, RTL, jest-dom, vitest config) |
+| 2026-12-24 | Phase 2 | P2-4 | src/App.tsx rewritten; DateInputCard, WewaranBadge ×2, ResultCard wired with useMemo + calculateFortune |
+| 2026-12-24 | Phase 2 | P2-5 | src/main.tsx renders App to #root; index.html script tag; build & typecheck pass |
+| 2026-12-24 | Phase 2 | — | Phase 2 closed, awaiting review |
