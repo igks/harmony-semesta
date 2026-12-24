@@ -14,6 +14,13 @@ export default function App() {
     [birthDate, todayStr],
   )
 
+  const handleDateChange = (n: string, bd: string) => {
+    setName(n)
+    setBirthDate(bd)
+    localStorage.setItem("wewaran_name", n)
+    localStorage.setItem("wewaran_birthDate", bd)
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
       <header className="bg-blue-600 text-white py-6 text-center">
@@ -25,12 +32,7 @@ export default function App() {
         <section className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
           <h2 className="text-lg font-semibold mb-4">Data Diri</h2>
           <DateInputCard
-            onChange={(n, bd) => {
-              setName(n)
-              setBirthDate(bd)
-              localStorage.setItem("wewaran_name", n)
-              localStorage.setItem("wewaran_birthDate", bd)
-            }}
+            onChange={handleDateChange}
           />
         </section>
 
