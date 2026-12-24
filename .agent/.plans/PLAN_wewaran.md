@@ -61,8 +61,8 @@ Hi, <user name> keselarasan semestamu hari ini adalah <label>.
 | #   | Phase                | Status      | Depends on | Exit gate                            |
 | --- | -------------------- | ----------- | ---------- | ------------------------------------ |
 | 1   | Core Logic           | DONE        | —          | gate green + referensi tanggal lolos |
-| 2   | UI & Interaktivitas  | IN PROGRESS | 1          | gate green + App merender            |
-| 3   | Enhancement Opsional | NOT STARTED | 2          | gate green                           |
+| 2   | UI & Interaktivitas  | DONE        | 1          | gate green + App merender            |
+| 3   | Enhancement Opsional | IN PROGRESS | 2          | gate green                           |
 
 One PR per phase.
 
@@ -457,7 +457,7 @@ export function getTodayDateString(): string {
   - Sudah diselesaikan di Fase 2 (P2-1, P2-4); tidak perlu tugas terpisah di Fase 3
   - Reason: `localStorage` name + birthDate persistence adalah core requirement, bukan enhancement
 
-- [ ] **P3-2 — Tab/toggle kalender 7 hari ke depan**
+- [x] **P3-2 — Tab/toggle kalender 7 hari ke depan**
   - Tambah tab/toggle menampilkan 7 hari ke depan dengan wewaran & rekomendasi hari terbaik
   - Verify: Daftar perbandingan 7 hari merender
 
@@ -523,3 +523,5 @@ export function getTodayDateString(): string {
 | 2026-12-24 | Phase 2 | P2-4 | src/App.tsx rewritten; DateInputCard, WewaranBadge ×2, ResultCard wired with useMemo + calculateFortune |
 | 2026-12-24 | Phase 2 | P2-5 | src/main.tsx renders App to #root; index.html script tag; build & typecheck pass |
 | 2026-12-24 | Phase 2 | — | Phase 2 closed, awaiting review |
+| 2026-12-24 | Phase 2 | — | Phase 2 approved by owner |
+| 2026-12-24 | Phase 3 | P3-2 | src/App.tsx; tab/toggle 7-day calendar with wewaran & best-day mark; 1 test pass (jsdom + RTL) |
