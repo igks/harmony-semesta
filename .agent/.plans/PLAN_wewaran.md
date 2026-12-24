@@ -62,7 +62,7 @@ Hi, <user name> keselarasan semestamu hari ini adalah <label>.
 | --- | -------------------- | ----------- | ---------- | ------------------------------------ |
 | 1   | Core Logic           | DONE        | —          | gate green + referensi tanggal lolos |
 | 2   | UI & Interaktivitas  | DONE        | 1          | gate green + App merender            |
-| 3   | Enhancement Opsional | IN PROGRESS | 2          | gate green                           |
+| 3   | Enhancement Opsional | IN REVIEW | 2          | gate green                           |
 
 One PR per phase.
 
@@ -526,3 +526,4 @@ export function getTodayDateString(): string {
 | 2026-12-24 | Phase 2 | — | Phase 2 approved by owner |
 | 2026-12-24 | Phase 3 | P3-2 | src/App.tsx; tab/toggle 7-day calendar with wewaran & best-day mark; 1 test pass (jsdom + RTL) |
 | 2026-12-24 | Phase 3 | P3-3 | src/App.tsx; disclaimer Wariga/Primbon cultural heritage added; 1 test pass (vitest jsdom) |
+| 2026-12-24 | Phase 3 | — | Phase 3 closed, awaiting review |
