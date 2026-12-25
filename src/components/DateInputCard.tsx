@@ -4,20 +4,60 @@ export interface DateInputCardProps {
   onChange: (name: string, birthDate: string) => void
 }
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"]
+
+function formatDate(dateStr: string): string {
+  if (!dateStr) return ""
+  const [y, m, d] = dateStr.split("-")
+  return `${d} ${MONTHS[Number(m) - 1]} ${y}`
+}
+
 export function DateInputCard({ onChange }: DateInputCardProps) {
   const [name, setName] = useState<string>("")
   const [birthDate, setBirthDate] = useState<string>("")
+  const [saved, setSaved] = useState<boolean>(false)
 
   useEffect(() => {
     const storedName = localStorage.getItem("wewaran_name")
     const storedBirthDate = localStorage.getItem("wewaran_birthDate")
-    if (storedName) setName(storedName)
-    if (storedBirthDate) setBirthDate(storedBirthDate)
+    if (storedName && storedBirthDate) {
+      setName(storedName)
+      setBirthDate(storedBirthDate)
+      setSaved(true)
+      onChange(storedName, storedBirthDate)
+    }
   }, [])
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    localStorage.setItem("wewaran_name", name)
+    localStorage.setItem("wewaran_birthDate", birthDate)
+    setSaved(true)
     onChange(name, birthDate)
+  }
+
+  const handleReset = () => {
+    localStorage.removeItem("wewaran_name")
+    localStorage.removeItem("wewaran_birthDate")
+    setName("")
+    setBirthDate("")
+    setSaved(false)
+    onChange("", "")
+  }
+
+  if (saved) {
+    return (
+      <div className="space-y-4">
+        <p className="text-gray-800 font-medium">{name} - {formatDate(birthDate)}</p>
+        <button
+          type="button"
+          onClick={handleReset}
+          className="w-full px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
+        >
+          Reset
+        </button>
+      </div>
+    )
   }
 
   return (
